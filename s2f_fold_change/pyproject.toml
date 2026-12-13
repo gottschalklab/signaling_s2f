@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "s2f_fold_change"
+version = "0.1.0"
+description = "Sequence-to-Function fold-change model for cytokine signaling"
+requires-python = ">=3.10"
+# Versions below match the environment used for the paper. For an exact copy
+# of every package, see requirements-lock.txt.
+dependencies = [
+    "torch==2.5.1",
+    "lightning==2.5.2",
+    "peft==0.18.1",
+    "transformers==5.4.0",
+    "typer>=0.12",
+    "wandb==0.25.1",
+    "numpy==2.0.1",
+    "pandas==2.3.3",
+    "scanpy==1.11.5",
+    "anndata==0.12.10",
+    "scipy==1.17.1",
+    "pyfaidx==0.9.0.4",
+    "grelu==1.0.10",
+    "genomepy==0.16.2",
+    # pretrained Borzoi weights are downloaded from Hugging Face (see models/encoders.py)
+    "huggingface_hub==1.8.0",
+    # attributions and seqlet calling (scripts/compute_attributions.py)
+    "captum==0.5.0",
+    "tangermeme==1.0.3",
+    # genomepy -> norns imports pkg_resources, which setuptools removed after v81
+    "setuptools<82",
+]
+
+# NOTE: torch must be installed with the cu124 wheel separately:
+#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu124
+
+[project.scripts]
+s2f = "s2f_fold_change.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["s2f_fold_change*"]

@@ -1,0 +1,44 @@
+# Data
+adata: "data/RNAseq/20260629_RNAseq_counts_7conds_filt_lt10.h5ad"
+chrom_sizes: "data/RNAseq/annotation/mm10.chrom.sizes"
+
+# Signaling trajectories — keys must match the stimulant field in condition names
+# (parts[1] of the underscore-split condition string, e.g. WT_il6_10_2h_Ex1)
+trajectories:
+  il6:       "data/trajectories/full/IL6.csv"
+  il10:      "data/trajectories/full/IL10.csv"
+  ifnb:      "data/trajectories/full/IFNb.csv"
+  tnfa:      "data/trajectories/full/TNFa.csv"
+  il6+tnfa:  "data/trajectories/full/IL6_TNFa.csv"
+  il10+tnfa: "data/trajectories/full/IL10_TNFa.csv"
+  ifnb+tnfa: "data/trajectories/full/IFNb_TNFa.csv"
+
+# Sequence window
+time: "2h"
+experiment: "Ex1"
+promoter_relative_start: 8192
+promoter_relative_end: 8192
+
+# Training
+lr: 0.0001
+batch_size: 28
+epochs: 50
+patience: 20
+rc: false
+max_seq_shift: 0
+
+# Borzoi / LoRA
+borzoi_fold: 0
+borzoi_lr_scale: 0.1
+lora_r: 8
+lora_alpha: 16
+lora_dropout: 0.05
+lora_target_modules: ["to_q", "to_k", "to_v", "to_out.0"]
+
+# STAT encoder
+n_stat_channels: 4   # pSTAT1, pSTAT3, p65, p38
+stat_embed_dim: 256
+stat_hidden_dim: 256
+
+# Loss weighting
+poisson_weight: 1e-8

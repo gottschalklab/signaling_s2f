@@ -1,0 +1,28 @@
+# file types to ignore
+*.h5ad
+*.ckpt
+*.pt
+
+# directories to ignore
+data/*
+!data/README.md
+# held-out model predictions are small, so they live in the repo
+!data/predictions/
+# raw single-cell immunofluorescence (signaling) data, input of the trajectory simulation
+!data/signaling_IF/
+# small RNA-seq / CUT&RUN text tables live in the repo; everything else in these folders (h5ad, bigwigs, ...) does not
+!data/RNAseq/
+data/RNAseq/*
+!data/RNAseq/all_comparisons_DEG_list.txt
+!data/RNAseq/gene_id_to_name.csv
+!data/CUT_RUN/
+data/CUT_RUN/*
+!data/CUT_RUN/gene_binding_all_sets.tsv
+wandb/
+logs/
+results/
+output/
+/predictions/
+__pycache__/
+.ipynb_checkpoints/
+*.egg-info/
