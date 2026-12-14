@@ -32,7 +32,7 @@ signaling_s2f/
 ## Installation
 
 ```bash
-git clone git@github.com:gottschalklab/signaling_s2f.git
+git clone https://github.com/gottschalklab/signaling_s2f.git
 cd signaling_s2f
 
 conda create -n signaling_s2f python=3.11 -y
@@ -154,7 +154,16 @@ wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M10/genco
     | gunzip > data/annotation/gencode.vM10.annotation.gtf
 ```
 
-* **STAT3 and H3K4me3 CUT&RUN** (Figure 5): GEO [GSE359040](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE359040). Put the files listed in the tree above in `data/CUT_RUN/`.
+* **STAT3 and H3K4me3 CUT&RUN** (Figure 5): GEO [GSE359040](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE359040). The notebook expects the GEO files without their `GSM…_` prefix:
+
+  ```bash
+  mkdir -p data/CUT_RUN && cd data/CUT_RUN
+  GEO=https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM10277nnn
+  wget $GEO/GSM10277805/suppl/GSM10277805_IL6_STAT3_1_RPGC.bw -O IL6_STAT3_1_RPGC.bw
+  wget $GEO/GSM10277806/suppl/GSM10277806_IL6_STAT3_2_RPGC.bw -O IL6_STAT3_2_RPGC.bw
+  wget $GEO/GSM10277803/suppl/GSM10277803_H3K4Me3_RPGC.bw -O H3K4Me3.RPGC.bw
+  cd ../..
+  ```
 * **Untreated BMDM ATAC-seq peaks** (Figure 6): from Cilenti et al. (2021), *A PGE2-MEF2A axis enables context-dependent control of inflammatory gene expression*, Immunity 54, 1665–1682 ([doi:10.1016/j.immuni.2021.05.016](https://doi.org/10.1016/j.immuni.2021.05.016)). Put the 3 replicate peak files in `data/ATAC/`.
 
 The mm10 genome itself is downloaded automatically by `genomepy` the first time the model runs.
