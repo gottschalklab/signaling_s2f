@@ -370,6 +370,8 @@ Other options: `--batch-size` (default 4), `--device`, `--seqlet-threshold` (0.0
 
 **GPU:** the pinned PyTorch build (2.5.1, CUDA 12.4) runs on GPUs up to the Hopper generation (e.g. A100, L40, RTX A4500). It does not run on the newest Blackwell cards (e.g. RTX PRO 6000), which fail with `CUDA error: no kernel image is available`; on a cluster, request an older GPU type. Training needs a GPU with at least 16 GB of memory (it runs out of memory on 11 GB cards such as the RTX 2080 Ti); running a trained model (e.g. the Figure 2 notebook) works on 11 GB cards.
 
+**Array jobs:** if several tasks start at the same moment, one can occasionally fail right at the start with a `cache.lock` error from `genomepy` (the `.out` log still ends with "Finished", so check the `.err` logs or that each output folder has its files). Resubmit just that task, e.g. `sbatch --array=1 s2f_fold_change/scripts/slurm/compute_attributions.sh`.
+
 ### IRF and NF-kB/AP-1 motif hits
 
 Figure 6 also needs IRF and NF-kB/AP-1 hits for the full-model seqlets. `s2f_fold_change/scripts/scan_motif_families.py` adds them to an existing attribution folder (CPU only, no model): it scans the seqlets with the IRF1–9 motifs and the NF-kB (REL, RELB, NFKB1, NFKB2) + AP-1 (FOS, JUN, BATF and ATF3 families) motifs of the same HOCOMOCO collection, p < 1e-3, and writes `<sign>_seqlets_with_irf_fimo.tsv`, `<sign>_seqlets_with_nfkb_ap1_fimo.tsv` and the raw `fimo_<family>_<sign>/fimo.tsv`. Existing files are never overwritten.
