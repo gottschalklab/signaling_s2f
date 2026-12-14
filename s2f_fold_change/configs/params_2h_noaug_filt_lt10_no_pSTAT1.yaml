@@ -4,7 +4,7 @@ chrom_sizes: "data/RNAseq/annotation/mm10.chrom.sizes"
 
 # Signaling trajectories — keys must match the stimulant field in condition names
 # (parts[1] of the underscore-split condition string, e.g. WT_il6_10_2h_Ex1)
-# LOFO: pSTAT1 dropped — see data/202605_signaling_data/experimental_signaling_202605/20260813_subset_trajs_LOFO.ipynb
+# LOFO: pSTAT1 dropped — see notebooks/trajectories/subset_trajectories_LOFO.ipynb
 trajectories:
   il6:       "data/trajectories/LOFO/no_pSTAT1/IL6.csv"
   il10:      "data/trajectories/LOFO/no_pSTAT1/IL10.csv"

@@ -60,7 +60,7 @@ python -m ipykernel install --user --name signaling_s2f --display-name "signalin
 Computing attributions (see below) also needs FIMO from the MEME Suite, which is installed with conda, not pip:
 
 ```bash
-conda install -c bioconda meme=5.5.9
+conda install -c conda-forge -c bioconda meme=5.5.9
 ```
 
 The Figure 6 notebook also uses HOMER (motif enrichment and motif logos). Install it in its own environment so it does not
@@ -70,7 +70,13 @@ change the packages above, and make sure `homer2` is on your `PATH` when you sta
 conda create -n homer -c bioconda -c conda-forge homer=5.1
 ```
 
-On first use, the mm10 genome is downloaded automatically by `genomepy`, and the pretrained Borzoi weights (~740 MB) are downloaded from the gReLU model zoo on Hugging Face ([`Genentech/borzoi-model`](https://huggingface.co/Genentech/borzoi-model)). No Weights & Biases account is needed.
+The model needs the mm10 genome. Install it once with `genomepy`, from UCSC (if it is missing, the model tries to download it on first use, but then `genomepy` first queries other providers, and a temporary outage of one of them stops the run):
+
+```bash
+python -c "import genomepy; genomepy.install_genome('mm10', provider='UCSC', annotation=False)"
+```
+
+On first use, the pretrained Borzoi weights (~740 MB) are downloaded automatically from the gReLU model zoo on Hugging Face ([`Genentech/borzoi-model`](https://huggingface.co/Genentech/borzoi-model)). No Weights & Biases account is needed.
 
 ## Data
 
@@ -166,7 +172,7 @@ wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M10/genco
   ```
 * **Untreated BMDM ATAC-seq peaks** (Figure 6): from Cilenti et al. (2021), *A PGE2-MEF2A axis enables context-dependent control of inflammatory gene expression*, Immunity 54, 1665–1682 ([doi:10.1016/j.immuni.2021.05.016](https://doi.org/10.1016/j.immuni.2021.05.016)). Put the 3 replicate peak files in `data/ATAC/`.
 
-The mm10 genome itself is downloaded automatically by `genomepy` the first time the model runs.
+The mm10 genome itself is installed with `genomepy` (see [Installation](#installation)).
 
 ### Input formats
 
@@ -362,7 +368,7 @@ Other options: `--batch-size` (default 4), `--device`, `--seqlet-threshold` (0.0
 
 **Reproducibility:** attributions recomputed on a different GPU match the paper's very closely but not bit for bit (r > 0.9999, from floating-point differences between GPU types). Seqlet calling is deterministic, but seqlet boundaries are sensitive to these small differences, so a few percent of seqlets can shift, appear or disappear (in our tests, 97–99.8% of STAT-hit seqlets were recovered). Numbers in Figures 5 and 6 recomputed from regenerated attributions can therefore differ slightly from the paper.
 
-**GPU:** the pinned PyTorch build (2.5.1, CUDA 12.4) runs on GPUs up to the Hopper generation (e.g. A100, L40, RTX A4500). It does not run on the newest Blackwell cards (e.g. RTX PRO 6000), which fail with `CUDA error: no kernel image is available`; on a cluster, request an older GPU type.
+**GPU:** the pinned PyTorch build (2.5.1, CUDA 12.4) runs on GPUs up to the Hopper generation (e.g. A100, L40, RTX A4500). It does not run on the newest Blackwell cards (e.g. RTX PRO 6000), which fail with `CUDA error: no kernel image is available`; on a cluster, request an older GPU type. Training needs a GPU with at least 16 GB of memory (it runs out of memory on 11 GB cards such as the RTX 2080 Ti); running a trained model (e.g. the Figure 2 notebook) works on 11 GB cards.
 
 ### IRF and NF-kB/AP-1 motif hits
 
