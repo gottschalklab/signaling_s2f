@@ -82,7 +82,7 @@ On first use, the pretrained Borzoi weights (~740 MB) are downloaded automatical
 
 All data go in `data/`. They come from four places:
 
-* **In this repository:** held-out predictions of every LOCO model (`predictions/`), the raw single-cell immunofluorescence (`signaling_IF/`), and small gene tables (`RNAseq/all_comparisons_DEG_list.txt`, `RNAseq/gene_id_to_name.csv`, `CUT_RUN/gene_binding_all_sets.tsv`).
+* **In this repository:** held-out predictions of every LOCO model (`predictions/`), the raw single-cell immunofluorescence (`signaling_IF/`), and small gene tables (`RNAseq/all_comparisons_DEG_list.txt`, `RNAseq/gene_id_to_name.csv`, `CUT_RUN/gene_binding_all_sets.tsv`, `CUT_RUN/IL6_reproducible_consensus.bed`).
 * **Zenodo** ([10.5281/zenodo.25078301](https://doi.org/10.5281/zenodo.25078301)): the processed RNA-seq counts, the simulated signaling trajectories, and the trained checkpoints of all models (see [Download the data](#download-the-data)).
 * **Public sources** (download yourself, see below): mm10 chromosome sizes, the GENCODE annotation, STAT3 / H3K4me3 CUT&RUN and BMDM ATAC-seq.
 * **Made by the scripts in this repository:** attributions and motif hits (`attributions/`), and the Figure 6 cache and HOMER results (`figure6_cache/`, `homer/`).
@@ -103,8 +103,9 @@ data/
 │   ├── full/
 │   ├── seq_only/
 │   └── LOFO/            # no_pSTAT1/, no_pSTAT3/, no_p65_p38/
-├── CUT_RUN/             # public (GEO GSE359040): IL6_STAT3_{1,2}_RPGC.bw, H3K4Me3.RPGC.bw, IL6_reproducible_consensus.bed;
-│                        # in the repo: gene_binding_all_sets.tsv (IL-6 DE class + STAT3 peaks per gene)
+├── CUT_RUN/             # public (GEO GSE359040): IL6_STAT3_{1,2}_RPGC.bw, H3K4Me3.RPGC.bw;
+│                        # in the repo: gene_binding_all_sets.tsv (IL-6 DE class + STAT3 peaks per gene),
+│                        # IL6_reproducible_consensus.bed (STAT3 IL-6 consensus peaks)
 ├── figure6_cache/       # made by figure6.ipynb (WRITE_FILES = True): processed tables and HOMER motif scans
 ├── homer/               # HOMER inputs and results for Figure 6: c20__<condition>/ (see Reproducing the figures)
 ├── predictions/         # in the repo: held-out predictions of each LOCO model, used by the figure notebooks
@@ -170,6 +171,9 @@ wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M10/genco
   wget $GEO/GSM10277803/suppl/GSM10277803_H3K4Me3_RPGC.bw -O H3K4Me3.RPGC.bw
   cd ../..
   ```
+
+  The reproducible consensus peak set (`IL6_reproducible_consensus.bed`, STAT3 IL-6, 1,322 peaks called from the
+  two replicates above) is in this repository — it is not a GEO supplementary file.
 * **Untreated BMDM ATAC-seq peaks** (Figure 6): from Cilenti et al. (2021), *A PGE2-MEF2A axis enables context-dependent control of inflammatory gene expression*, Immunity 54, 1665–1682 ([doi:10.1016/j.immuni.2021.05.016](https://doi.org/10.1016/j.immuni.2021.05.016)). Put the 3 replicate peak files in `data/ATAC/`.
 
 The mm10 genome itself is installed with `genomepy` (see [Installation](#installation)).

@@ -18,6 +18,7 @@ data/RNAseq/*
 !data/CUT_RUN/
 data/CUT_RUN/*
 !data/CUT_RUN/gene_binding_all_sets.tsv
+!data/CUT_RUN/IL6_reproducible_consensus.bed
 wandb/
 logs/
 results/
