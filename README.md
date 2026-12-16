@@ -84,7 +84,7 @@ All data go in `data/`. They come from four places:
 
 * **In this repository:** held-out predictions of every LOCO model (`predictions/`), the raw single-cell immunofluorescence (`signaling_IF/`), and small gene tables (`RNAseq/all_comparisons_DEG_list.txt`, `RNAseq/gene_id_to_name.csv`, `CUT_RUN/gene_binding_all_sets.tsv`, `CUT_RUN/IL6_reproducible_consensus.bed`).
 * **Zenodo** ([10.5281/zenodo.25078301](https://doi.org/10.5281/zenodo.25078301)): the processed RNA-seq counts, the simulated signaling trajectories, and the trained checkpoints of all models (see [Download the data](#download-the-data)).
-* **Public sources** (download yourself, see below): mm10 chromosome sizes, the GENCODE annotation, STAT3 / H3K4me3 CUT&RUN and BMDM ATAC-seq.
+* **Public sources** (download yourself, see below): mm10 chromosome sizes, the GENCODE annotation, STAT3 / H3K4me3 CUT&RUN, and the BMDM ATAC-seq that the consensus peaks are derived from.
 * **Made by the scripts in this repository:** attributions and motif hits (`attributions/`), and the Figure 6 cache and HOMER results (`figure6_cache/`, `homer/`).
 
 ```
@@ -95,7 +95,7 @@ data/
 │   ├── gene_id_to_name.csv            # Ensembl gene ID -> gene name (in the repo)
 │   └── annotation/mm10.chrom.sizes    # public: UCSC
 ├── annotation/          # public: GENCODE mouse release M10 GTF (gencode.vM10.annotation.gtf)
-├── ATAC/                # public: untreated BMDM ATAC-seq peaks, 3 replicates (sorted_noDups_BMDMs_UT_{A,B,C}_ATAC.bed)
+├── ATAC/                # derived consensus peaks from Cilenti et al. 2021, 3 replicates (sorted_noDups_BMDMs_UT_{A,B,C}_ATAC.bed)
 ├── attributions/        # made by the scripts (see Attributions below)
 │   ├── full/            # <condition>/<train|test>/: seqlets with STAT, IRF and NF-kB/AP-1 motif hits
 │   └── eval_zero/       # same, with one signal set to 0 at inference: <pSTAT1|pSTAT3|p65_p38|all>/<condition>/<split>/
@@ -174,7 +174,7 @@ wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M10/genco
 
   The reproducible consensus peak set (`IL6_reproducible_consensus.bed`, STAT3 IL-6, 1,322 peaks called from the
   two replicates above) is in this repository — it is not a GEO supplementary file.
-* **Untreated BMDM ATAC-seq peaks** (Figure 6): from Cilenti et al. (2021), *A PGE2-MEF2A axis enables context-dependent control of inflammatory gene expression*, Immunity 54, 1665–1682 ([doi:10.1016/j.immuni.2021.05.016](https://doi.org/10.1016/j.immuni.2021.05.016)). Put the 3 replicate peak files in `data/ATAC/`.
+* **Untreated BMDM ATAC-seq peaks** (Figure 6): derived consensus peaks, re-processed in this study from the raw ATAC-seq of Cilenti et al. (2021), *A PGE2-MEF2A axis enables context-dependent control of inflammatory gene expression*, Immunity 54, 1665–1682 ([doi:10.1016/j.immuni.2021.05.016](https://doi.org/10.1016/j.immuni.2021.05.016)). They are not supplementary files of that paper: one peak set is called across the 3 untreated replicates, and each file gives that same peak set with its own replicate's read counts. The notebook expects the 3 files in `data/ATAC/` as `sorted_noDups_BMDMs_UT_{A,B,C}_ATAC.bed`, 4 columns without a header (chromosome, start, end, count), with identical coordinates in all 3.
 
 The mm10 genome itself is installed with `genomepy` (see [Installation](#installation)).
 
